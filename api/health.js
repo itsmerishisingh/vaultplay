@@ -1,0 +1,1 @@
+const s=require('../lib/store'),sb=require('../lib/supabase');module.exports=(req,res)=>res.status(200).json({...s.health(),supabaseConfigured:sb.configured()});

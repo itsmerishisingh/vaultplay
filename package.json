@@ -1,0 +1,11 @@
+{
+  "name": "vaultplay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manage and download your own videos",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/store.test.js",
+    "loadtest": "node tests/loadtest.js"
+  }
+}

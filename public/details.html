@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Details — VaultPlay</title><meta name="description" content="VaultPlay: manage and download your own videos.">
+<link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/style.css"></head>
+<body><header><div class="nav"><a class="logo" href="/index.html">Vault<span>Play</span></a><nav>
+<a href="/index.html">Home</a><a href="/videos.html">My Videos</a><a href="/playlists.html">Playlists</a><a href="/upload.html">Upload</a><a href="/settings.html">Settings</a><a href="/help.html">Help</a></nav></div></header><main><div id="box"><h1>Video Details</h1><p>Loading…</p></div></main><footer><div class="in"><strong>VaultPlay</strong>
+<a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/refund.html">Refund & Cancellation</a><a href="/cookie.html">Cookie Policy</a><a href="/disclaimer.html">Disclaimer</a><a href="/licence.html">Licence</a>
+<span>Your videos. Your device. Your control.</span></div></footer><script src="/assets/app.js"></script><script>
+(async()=>{const id=new URLSearchParams(location.search).get('id');const v=await Vault.get(id);const el=$('#box');
+if(!v){el.innerHTML='<h1>Not found</h1><p>This video is not on this device.</p>';return}
+const url=URL.createObjectURL(v.blob);
+el.innerHTML=`<h1>${esc(v.title)}</h1><video controls src="${url}"></video>
+<p class="muted">${esc(v.playlist||'No playlist')} · ${(v.size/1048576).toFixed(1)} MB · ${new Date(v.created).toLocaleString()}</p>
+<p><a class="btn" href="${url}" download="${esc(v.title)}">Download my file</a>
+<button class="btn alt" id="del">Delete</button></p>`;
+$('#del').onclick=async()=>{await Vault.del(id);try{await api('/api/videos?id='+id,{method:'DELETE'})}catch(e){}location.href='/videos.html'}})()</script></body></html>
